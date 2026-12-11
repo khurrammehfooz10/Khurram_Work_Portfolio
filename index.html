@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khurram Mehfooz | Embedded Software Engineer</title>
+<meta name="claude:search" content="A personal portfolio page for an embedded software engineer. Visitors see nine hardware and firmware projects in four chapters with photos of the boards, an interface filter, a changelog, a datasheet-style skills table and contact details. Green look with light and dark themes. Also called a developer portfolio or resume site.">
+<meta name="description" content="Portfolio of Khurram Mehfooz, an embedded software engineer in Islamabad building firmware for ESP32 and STM32 devices and AWS-connected IoT products.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231D5B45'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23E4BE68'%3EKM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a bring-up story. A hero with a live dev board, work told in four chapters with project photos, then changelog, datasheet and contact. */
+:root{
+  --bg:#F1F3EE;
+  --soft:#E3E8DF;
+  --fg:#10211A;
+  --muted:#4A5E55;
+  --line:#C3CCC2;
+  --gold:#7E5A10;
+  --on:#1D5B45;
+  --die:#1D5B45;
+  --die-ink:#E7EDE4;
+  --die-gold:#E4BE68;
+  --led:#E5484D;
+  --term-bg:#10211A;
+  --term-fg:#D6E6DA;
+  --term-dim:#8FA89B;
+  --btn-bg:#10211A;
+  --btn-fg:#F1F3EE;
+  --focus:#1D5B45;
+  --f-display:'Archivo','Arial Narrow','Helvetica Neue',Arial,sans-serif;
+  --f-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C211A;--soft:#12302A;--fg:#E7EDE4;--muted:#9DB4A8;--line:#24473C;
+    --gold:#E0B861;--on:#E4BE68;--die:#236B52;--led:#FF6B6B;
+    --term-bg:#06130E;--term-fg:#CFE3D6;--term-dim:#7F9A8D;
+    --btn-bg:#E7EDE4;--btn-fg:#0C211A;--focus:#E4BE68;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C211A;--soft:#12302A;--fg:#E7EDE4;--muted:#9DB4A8;--line:#24473C;
+  --gold:#E0B861;--on:#E4BE68;--die:#236B52;--led:#FF6B6B;
+  --term-bg:#06130E;--term-fg:#CFE3D6;--term-dim:#7F9A8D;
+  --btn-bg:#E7EDE4;--btn-fg:#0C211A;--focus:#E4BE68;color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+[hidden]{display:none!important}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,dl,dd,figure{margin:0}
+ul{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:.2rem}
+
+.wrap{width:100%;max-width:72rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:48rem){.wrap{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+
+.skip{position:absolute;left:-999px;top:0;z-index:5;padding:.6rem 1rem;background:var(--btn-bg);color:var(--btn-fg)}
+.skip:focus{left:1rem;top:1rem}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.55rem 1.2rem;border:1px solid var(--btn-bg);border-radius:.375rem;background:var(--btn-bg);color:var(--btn-fg);font:600 1rem/1.2 var(--f-body);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--muted)}
+.btn:hover{opacity:.88}
+.btn.ghost:hover{opacity:1;border-color:var(--fg)}
+.linkbtn{appearance:none;padding:0;border:0;background:none;color:var(--fg);font:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:.25em;cursor:pointer}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1.5rem;padding-block:1.1rem}
+.brand{font:800 1.35rem/1 var(--f-display);font-stretch:125%;text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:.1rem 1.25rem}
+.top nav a{padding:.45rem 0;color:var(--muted);font-weight:500;text-decoration:none}
+.top nav a:hover{color:var(--fg);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:.35em}
+
+/* hero */
+.hero{padding-block:2.5rem 4.5rem}
+.hero-grid>div{max-width:52rem}
+.hello{color:var(--gold);font-weight:600}
+h1{margin-top:.9rem;font:800 clamp(2.1rem,5.6vw,3.9rem)/1.04 var(--f-display);font-stretch:118%;letter-spacing:-.01em;text-wrap:balance}
+.lede{max-width:38rem;margin-top:1.4rem;font-size:1.0625rem;text-wrap:pretty}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+
+
+/* work */
+.sect{padding-block:3rem 4rem;border-top:1px solid var(--line)}
+.sect-in{border-top:0}
+h2{font:800 clamp(1.8rem,4vw,2.5rem)/1.1 var(--f-display);font-stretch:115%;text-wrap:balance}
+.sub{max-width:36rem;margin-top:.6rem;color:var(--muted)}
+.hdr{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem}
+.padbtn{appearance:none;display:inline-flex;align-items:center;gap:.5rem;min-height:2.5rem;padding:0 .9rem 0 .7rem;border:1px solid var(--line);border-radius:.4rem;background:transparent;color:var(--fg);font:500 .8125rem/1 var(--f-mono);cursor:pointer}
+.padbtn::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--gold);flex:none}
+.padbtn:hover{border-color:var(--fg)}
+.padbtn[aria-pressed="true"]{background:var(--die);border-color:var(--die);color:var(--die-ink)}
+.padbtn[aria-pressed="true"]::before{background:var(--die-gold)}
+.fstatus{min-height:1.8rem;margin-top:.9rem;color:var(--muted);font-size:.9375rem}
+
+.chapter{padding-top:3.5rem}
+.ch-head h3{font:800 clamp(1.5rem,3.2vw,2rem)/1.15 var(--f-display);font-stretch:112%}
+.ch-head p{margin-top:.35rem;color:var(--muted)}
+.cases{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;margin-top:1.5rem}
+@media (min-width:48rem){.cases.c2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:64rem){.cases.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.case{display:flex;flex-direction:column;padding:1.4rem 1.4rem 1.2rem;border-radius:.75rem;background:var(--soft)}
+.case h4{font:700 1.2rem/1.25 var(--f-display);font-stretch:105%}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.8rem}
+.tag{padding:.1rem .6rem;border:1px solid var(--line);border-radius:999px;font:500 .75rem/1.6 var(--f-mono)}
+.tag.mcu{border-color:var(--die);background:var(--die);color:var(--die-ink)}
+.case .desc{margin-top:.9rem;text-wrap:pretty}
+.case .mine{margin-top:.7rem;color:var(--muted);font-size:.9375rem}
+.case .mine b{color:var(--fg);font-weight:600}
+.case details{margin-top:auto;padding-top:1rem;font-size:.9375rem}
+.case summary{cursor:pointer;color:var(--muted);font-weight:500}
+.case details p{margin-top:.4rem;font:400 .84375rem/1.6 var(--f-mono)}
+
+/* changelog */
+.log{margin-top:2rem}
+.entry{display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem 2rem;padding-block:1.4rem;border-top:1px solid var(--line)}
+@media (min-width:48rem){.entry{grid-template-columns:12rem minmax(0,1fr)}}
+.when{color:var(--muted);font-size:.9375rem;font-variant-numeric:tabular-nums}
+.entry h4{font:700 1.15rem/1.3 var(--f-display);font-stretch:105%}
+.entry .org{color:var(--gold);font-weight:500}
+.entry ul{max-width:42rem;margin-top:.7rem;padding-left:1.1rem;list-style:disc}
+.entry li{margin-top:.3rem;padding-left:.2rem}
+
+/* datasheet */
+.tbl{margin-top:1.75rem;overflow-x:auto}
+table{width:100%;min-width:30rem;border-collapse:collapse;font-size:.9375rem}
+caption{padding-bottom:.6rem;color:var(--muted);text-align:left}
+th,td{padding:.7rem .9rem;border:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--soft);font-weight:600}
+tbody th{width:11rem;color:var(--muted);font-weight:500}
+.fine{margin-top:.8rem;color:var(--muted);font-size:.8125rem}
+
+/* contact */
+.prompt{font:500 .9375rem/1 var(--f-mono);color:var(--gold)}
+.mail{margin-top:1rem;font:800 clamp(1.3rem,5vw,2.6rem)/1.15 var(--f-display);font-stretch:115%;overflow-wrap:anywhere}
+.contact-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.35rem 1.5rem;margin-top:2rem;font-size:.9375rem}
+.facts dt{color:var(--muted)}
+.facts dd{overflow-wrap:anywhere}
+.foot{padding-block:1.5rem 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.875rem}
+
+/* project photos */
+.shots{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;margin-bottom:1.1rem}
+.shots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:30rem){.shots.two:not(.sq){grid-template-columns:minmax(0,1fr)}}
+.shots.sq .shot a{aspect-ratio:1/1}
+.shot{margin:0}
+.shot a{position:relative;display:block;overflow:hidden;border-radius:.5rem;background:var(--line);aspect-ratio:3/2;cursor:zoom-in}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.shot a:hover img{transform:scale(1.03)}
+.shot a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.shot figcaption{margin-top:.4rem;color:var(--muted);font-size:.8125rem;line-height:1.45}
+@media (prefers-reduced-motion: reduce){.shot img{transition:none}.shot a:hover img{transform:none}}
+.clip{margin:0 0 1.1rem}
+.clip video{display:block;width:100%;height:auto;max-width:24rem;aspect-ratio:478/442;border-radius:.5rem;background:#000}
+.clip figcaption{margin-top:.4rem;color:var(--muted);font-size:.8125rem;line-height:1.45}
+.honest{margin:0 auto 3rem;max-width:24rem;text-align:center}
+.honest img{display:block;width:100%;height:auto;border-radius:.5rem}
+.lb{width:min(94vw,64rem);max-width:none;padding:0;border:1px solid var(--line);border-radius:.75rem;background:var(--bg);color:var(--fg);overflow:hidden}
+.lb::backdrop{background:rgba(8,12,10,.8)}
+.lb figure{margin:0}
+.lb img{display:block;width:100%;height:auto;max-height:calc(100vh - 9rem);object-fit:contain;background:var(--soft)}
+.lb figcaption{padding:.8rem 1rem 1rem;color:var(--muted);font-size:.9375rem}
+.lb-x{position:absolute;top:.6rem;right:.6rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+
+<header class="wrap top" id="top">
+  <a class="brand" href="#top" aria-label="Khurram Mehfooz, back to top">KM</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#changelog">Changelog</a>
+    <a href="#datasheet">Datasheet</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hello">Khurram Mehfooz, embedded software engineer</p>
+        <h1>Firmware for things that sense, switch and talk to the cloud.</h1>
+        <p class="lede">I live in Islamabad and write firmware for ESP32 and STM32 devices, most recently at Integrated Technology. Below you'll find the projects, my work history and my skills.</p>
+        <p class="actions">
+          <a class="btn" href="#work">See the work</a>
+          <a class="btn ghost" href="#contact">Say hello</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" id="work">
+    <div class="wrap">
+      <h2>The work</h2>
+      <p class="sub">Nine projects in four chapters. Pick an interface to see which projects use it.</p>
+      <div class="hdr" role="group" aria-label="Filter projects by interface">
+        <button type="button" class="padbtn" data-tag="uart" aria-pressed="false">UART</button>
+        <button type="button" class="padbtn" data-tag="spi" aria-pressed="false">SPI</button>
+        <button type="button" class="padbtn" data-tag="i2c" aria-pressed="false">I2C</button>
+        <button type="button" class="padbtn" data-tag="adc" aria-pressed="false">ADC</button>
+        <button type="button" class="padbtn" data-tag="pwm" aria-pressed="false">PWM</button>
+        <button type="button" class="padbtn" data-tag="timer" aria-pressed="false">Timer</button>
+        <button type="button" class="padbtn" data-tag="bluetooth" aria-pressed="false">Bluetooth</button>
+        <button type="button" class="padbtn" data-tag="wifi" aria-pressed="false">Wi-Fi</button>
+        <button type="button" class="padbtn" data-tag="mqtt" aria-pressed="false">MQTT</button>
+        <button type="button" class="padbtn" data-tag="https" aria-pressed="false">HTTPS</button>
+        <button type="button" class="padbtn" data-tag="ota" aria-pressed="false">OTA</button>
+        <button type="button" class="padbtn" data-tag="gsm" aria-pressed="false">GSM</button>
+      </div>
+      <p class="fstatus" role="status"><span id="fMsg"></span> <button type="button" class="linkbtn" id="fClear" hidden>Show all projects</button></p>
+    </div>
+
+    <div class="chapter">
+      <div class="wrap">
+        <div class="ch-head">
+          <h3>Make it sense</h3>
+          <p>Turn voltages into numbers someone can trust.</p>
+        </div>
+        <div class="cases c2">
+          <article class="case" data-tags="adc spi i2c bluetooth uart">
+            <div class="shots two">
+              <figure class="shot"><a href="assets/industrial-temperature-board.jpg" aria-haspopup="dialog"><img src="assets/industrial-temperature-board.jpg" width="1324" height="1051" loading="lazy" decoding="async" alt="Top view of a green circuit board inside an aluminium enclosure, with screw terminals down the left side and a coin cell holder on the main board"></a><figcaption>The board inside its enclosure.</figcaption></figure>
+              <figure class="shot"><a href="assets/industrial-temperature-gui.jpg" aria-haspopup="dialog"><img src="assets/industrial-temperature-gui.jpg" width="1004" height="618" loading="lazy" decoding="async" alt="Touchscreen showing four temperature channels. Channels 1 and 2 read 30.86 and 28.89 degrees Celsius and channels 3 and 4 show open probe"></a><figcaption>The touch GUI: two channels reading, two reporting an open probe.</figcaption></figure>
+            </div>
+            <h4>Industrial temperature device</h4>
+            <p class="tags"><span class="tag mcu">STM32</span><span class="tag">STM32CubeIDE</span><span class="tag">SPI</span><span class="tag">ADC</span><span class="tag">I2C</span><span class="tag">Bluetooth</span><span class="tag">UART</span></p>
+            <p class="desc">A battery-operated, four-channel thermometer. A 24-bit ADC reads four T-type thermocouples, with an RTD100 as the cold junction.</p>
+            <p class="mine"><b>My part:</b> the GUI, the firmware and system validation, plus hardware testing. Someone else designed the hardware.</p>
+            <details><summary>Parts list</summary><p>LTC29833, thermocouple, RTD100, DWIN display</p></details>
+          </article>
+          <article class="case" data-tags="spi i2c uart wifi">
+            <div class="shots one">
+              <figure class="shot"><a href="assets/energy-monitoring-board.jpg" aria-haspopup="dialog"><img src="assets/energy-monitoring-board.jpg" width="973" height="560" loading="lazy" decoding="async" alt="A PCB layout open on a computer screen, with the assembled board held up in front of it"></a><figcaption>The PCB layout on screen, next to the assembled board.</figcaption></figure>
+            </div>
+            <figure class="clip"><video controls playsinline preload="metadata" poster="assets/energy-monitoring-gui-poster.jpg" width="478" height="442" aria-label="Screen recording of the energy and water monitor GUI cycling through its water tank and electricity screens"><source src="assets/energy-monitoring-gui.mp4" type="video/mp4">Your browser can't play this video.</video><figcaption>The TFT GUI running on the board: water tank levels and electricity readings.</figcaption></figure>
+            <h4>Energy monitoring board</h4>
+            <p class="tags"><span class="tag mcu">ESP32</span><span class="tag">Arduino IDE</span><span class="tag">SPI</span><span class="tag">I2C</span><span class="tag">UART</span><span class="tag">Wi-Fi</span></p>
+            <p class="desc">A custom energy and water-level monitor with a TFT screen, built around an HLW8032 metering IC and an ADS1015.</p>
+            <p class="mine"><b>My part:</b> the firmware and the TFT GUI, and debugging the supply rails during hardware bring-up.</p>
+            <details><summary>Parts list</summary><p>HLW8032, CT, QDY30A, TFT display, ADS1015</p></details>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="wrap">
+        <div class="ch-head">
+          <h3>Make it show</h3>
+          <p>If the user can't read it, it doesn't work.</p>
+        </div>
+        <div class="cases c2">
+          <article class="case" data-tags="spi">
+            <h4>Air quality board</h4>
+            <p class="tags"><span class="tag mcu">STM32</span><span class="tag">STM32CubeIDE</span><span class="tag">SPI</span></p>
+            <p class="desc">A touch display for an air quality board, using an ST7796S display driver and an FT6336U touch controller.</p>
+            <p class="mine"><b>My part:</b> designing the touch display GUI and helping another firmware engineer with the display code.</p>
+            <details><summary>Parts list</summary><p>ST7796S, FT6336U</p></details>
+          </article>
+          <article class="case" data-tags="uart timer spi i2c">
+            <h4>Aurum medical device</h4>
+            <p class="tags"><span class="tag">Eclipse IDE</span><span class="tag">Microchip Studio</span><span class="tag">UART</span><span class="tag">Timer</span><span class="tag">SPI</span><span class="tag">I2C</span></p>
+            <p class="desc">A medical device with a touch display, where the interface has to behave every time.</p>
+            <p class="mine"><b>My part:</b> designing the GUI, putting it on the display and interfacing the display with the microcontroller. Coding and testing too.</p>
+            <details><summary>Parts list</summary><p>Display, Atmega48, AD9833</p></details>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="wrap">
+        <div class="ch-head">
+          <h3>Make it connect</h3>
+          <p>Give it Wi-Fi, then a cloud to report to.</p>
+        </div>
+        <div class="cases c2">
+          <article class="case" data-tags="mqtt gsm wifi bluetooth https ota">
+            <div class="shots one">
+              <figure class="shot"><a href="assets/fire-extinguisher-board.jpg" aria-haspopup="dialog"><img src="assets/fire-extinguisher-board.jpg" width="1160" height="868" loading="lazy" decoding="async" alt="Green control board with sensor connectors labelled buzzer, valve, flame, gas, temperature, CO2, CO and pressure, a LoRa module, a GSM module with SIM connector, and a Hi-Link power module"></a><figcaption>The control board: sensor inputs, LoRa and GSM modules, battery and mains power.</figcaption></figure>
+            </div>
+            <h4>IoT-based smart fire extinguisher</h4>
+            <p class="tags"><span class="tag mcu">ESP32</span><span class="tag">Espressif-IDE</span><span class="tag">MQTT</span><span class="tag">GSM</span><span class="tag">Wi-Fi</span><span class="tag">BLE</span><span class="tag">HTTPS</span><span class="tag">OTA</span></p>
+            <p class="desc">An ESP32 extinguisher connected to AWS Cloud. Flame, gas, CO, CO₂ and temperature sensors detect a fire, a camera captures an image, and the extinguisher discharges on its own when conditions turn critical. Data, alerts and images reach a web and mobile app for monitoring, notifications and logging.</p>
+            <p class="mine"><b>My part:</b> coding and testing.</p>
+            <details><summary>Parts list</summary><p>SHT45, INA266, SCD40, HW-HY004, PCA955, EC21 GSM</p></details>
+          </article>
+          <article class="case" data-tags="i2c timer">
+            <h4>Smart humidifier</h4>
+            <p class="tags"><span class="tag mcu">ESP32</span><span class="tag">Arduino IDE</span><span class="tag">I2C</span><span class="tag">Timer</span><span class="tag">Webserver</span></p>
+            <p class="desc">A humidifier that runs on a start time and duration you set. A web server sets the real-time clock once, then the clock keeps time and the humidifier follows its schedule alone. An OLED shows the settings and two buttons take input.</p>
+            <p class="mine"><b>My part:</b> coding and testing.</p>
+            <details><summary>Parts list</summary><p>Button, OLED display, RTC</p></details>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter">
+      <div class="wrap">
+        <div class="ch-head">
+          <h3>Make it act</h3>
+          <p>Reading values is half the job. Something has to move.</p>
+        </div>
+        <div class="cases c3">
+          <article class="case" data-tags="timer adc i2c bluetooth">
+            <div class="shots one">
+              <figure class="shot"><a href="assets/water-treatment-board.jpg" aria-haspopup="dialog"><img src="assets/water-treatment-board.jpg" width="1400" height="1050" loading="lazy" decoding="async" alt="Green control board with screw terminals labelled Heat Comp and Water Cooler, a Hi-Link power module, and headers for temperature and pressure sensors"></a><figcaption>Control board with heater and water cooler outputs, and temperature and pressure sensor inputs.</figcaption></figure>
+            </div>
+            <h4>Water treatment system</h4>
+            <p class="tags"><span class="tag mcu">ESP32</span><span class="tag">Arduino IDE</span><span class="tag">Timer</span><span class="tag">ADC</span><span class="tag">I2C</span><span class="tag">Bluetooth</span></p>
+            <p class="desc">Industrial temperature and pressure sensors feed an ESP32 that switches valves on and off based on set conditions.</p>
+            <p class="mine"><b>My part:</b> testing and debugging the firmware a colleague wrote, on the real hardware.</p>
+            <details><summary>Parts list</summary><p>LCD, keypad, pressure and temperature sensors, solid state relay</p></details>
+          </article>
+          <article class="case" data-tags="timer">
+            <div class="shots one">
+              <figure class="shot"><a href="assets/medical-oscillator-board.jpg" aria-haspopup="dialog"><img src="assets/medical-oscillator-board.jpg" width="1400" height="630" loading="lazy" decoding="async" alt="Green circuit board with two blue relays, rows of small eight-pin chips, a trimmer potentiometer and an ESP32 dev kit"></a><figcaption>The assembled board with an ESP32 dev kit, two relays and the LCD connector.</figcaption></figure>
+            </div>
+            <h4>Medical oscillator with frequency control</h4>
+            <p class="tags"><span class="tag mcu">ESP32</span><span class="tag">Arduino IDE</span><span class="tag">Timer</span></p>
+            <p class="desc">Generates pulses in a set frequency range. In each mode the frequency climbs or falls over time. A 16x2 LCD with an I2C expander shows the mode and frequency, and a rotary encoder with a push button picks the mode.</p>
+            <p class="mine"><b>My part:</b> coding and testing.</p>
+            <details><summary>Parts list</summary><p>LCD, rotary encoder, button</p></details>
+          </article>
+          <article class="case" data-tags="timer pwm wifi">
+            <div class="shots two sq">
+              <figure class="shot"><a href="assets/solar-cleaning-robot-photo.jpg" aria-haspopup="dialog"><img src="assets/solar-cleaning-robot-photo.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="The cleaning robot sitting on a solar panel, with aluminium extrusion rails, four rubber wheels and gear motors with loose wires"></a><figcaption>The robot on a solar panel.</figcaption></figure>
+              <figure class="shot"><a href="assets/solar-cleaning-robot-frame.jpg" aria-haspopup="dialog"><img src="assets/solar-cleaning-robot-frame.jpg" width="1400" height="630" loading="lazy" decoding="async" alt="Top view of the robot frame with a bristle brush roller between two pairs of wheels on aluminium rails"></a><figcaption>The frame with the brush roller and wheels.</figcaption></figure>
+            </div>
+            <figure class="clip"><video controls playsinline preload="metadata" poster="assets/solar-cleaning-robot-poster.jpg" width="848" height="478" style="aspect-ratio:848/478" aria-label="Video of the solar panel cleaning robot moving across a panel"><source src="assets/solar-cleaning-robot.mp4" type="video/mp4">Your browser can't play this video.</video><figcaption>The robot driving across a panel.</figcaption></figure>
+            <h4>Solar panel cleaning robot</h4>
+            <p class="tags"><span class="tag mcu">ESP32</span><span class="tag">Arduino IDE</span><span class="tag">SolidWorks</span><span class="tag">Blynk</span><span class="tag">Timer</span><span class="tag">PWM</span><span class="tag">Wi-Fi</span></p>
+            <p class="desc">My final year project: a robot that cleans solar panel arrays on its own, which keeps the panels efficient and saves manual work.</p>
+            <p class="mine"><b>My part:</b> I led it. I designed the electronics, built the mechanical structure in SolidWorks and wrote the code.</p>
+            <details><summary>Parts list</summary><p>DC motor, ultrasonic sensor, motor driver, battery</p></details>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" id="changelog">
+    <div class="wrap">
+      <h2>Changelog</h2>
+      <div class="log">
+        <div class="entry">
+          <p class="when">Feb 2024 – now</p>
+          <div>
+            <h4>Embedded Software Engineer</h4>
+            <p class="org">Integrated Technology</p>
+            <ul>
+              <li>Developed and tested firmware for embedded products, aiming for solid performance and reliability across different applications.</li>
+              <li>Integrated AWS Cloud services with microcontrollers such as the ESP32 for IoT features and real-time data monitoring.</li>
+              <li>Documented software designs, processes and testing procedures to keep projects clear.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="entry">
+          <p class="when">Oct – Nov 2023</p>
+          <div>
+            <h4>Embedded Software Engineer Intern</h4>
+            <p class="org">Futuristic R&amp;D</p>
+            <ul>
+              <li>Reduced the memory footprint of a TouchGFX GUI on an STM32, which made the interface faster and more responsive.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="entry">
+          <p class="when">Dec 2019 – June 2023</p>
+          <div>
+            <h4>BSc in Electrical Engineering</h4>
+            <p class="org">COMSATS University, Islamabad</p>
+            <ul><li>Final year project: the solar panel cleaning robot above.</li></ul>
+          </div>
+        </div>
+        <div class="entry">
+          <p class="when">2014 – 2018</p>
+          <div>
+            <h4>SSC Biology, then FSc Pre-Engineering</h4>
+            <p class="org">Joint Staff Public School and College</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" id="datasheet">
+    <div class="wrap">
+      <h2>Datasheet</h2>
+      <div class="tbl">
+        <table>
+          <caption>Skills and tools</caption>
+          <thead><tr><th scope="col">Parameter</th><th scope="col">Supported</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cores</th><td>STM32, ESP32, AVR</td></tr>
+            <tr><th scope="row">RTOS</th><td>FreeRTOS</td></tr>
+            <tr><th scope="row">Buses</th><td>I2C, SPI, UART</td></tr>
+            <tr><th scope="row">Peripherals</th><td>ADC, PWM, timers</td></tr>
+            <tr><th scope="row">Wireless</th><td>Bluetooth and BLE, Wi-Fi, GSM</td></tr>
+            <tr><th scope="row">Cloud</th><td>AWS IoT over MQTT and HTTPS, OTA updates</td></tr>
+            <tr><th scope="row">Sensors</th><td>Temperature, pressure, humidity and others</td></tr>
+            <tr><th scope="row">Displays</th><td>TouchGFX, TFT_eSPI, touch displays</td></tr>
+            <tr><th scope="row">Tools</th><td>STM32CubeIDE, Microchip Studio, Arduino IDE, Espressif-IDE, SolidWorks</td></tr>
+            <tr><th scope="row">Spoken languages</th><td>English (basic), Urdu (fluent)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sect" id="contact">
+    <div class="wrap">
+      <p class="prompt">$ send --to khurram</p>
+      <h2 style="margin-top:.8rem">Got a board that needs firmware?</h2>
+      <p class="mail" id="emailText">khurrammehfooz10@gmail.com</p>
+      <p class="contact-actions">
+        <a class="btn" href="mailto:khurrammehfooz10@gmail.com">Email me</a>
+        <button type="button" class="btn ghost" id="copyEmail">Copy email</button>
+        <a class="btn ghost" href="https://www.linkedin.com/in/khurram-khan-252b0a210" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </p>
+      <dl class="facts">
+        <dt>Location</dt><dd>Islamabad, Pakistan</dd>
+        <dt>LinkedIn</dt><dd>in/khurram-khan-252b0a210</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="foot">Khurram Mehfooz, Islamabad.</p>
+  <figure class="honest"><img src="assets/honest-work.jpg" width="900" height="675" loading="lazy" decoding="async" alt="A smiling farmer in overalls standing in a field, captioned: It ain't much, but it's honest work"></figure>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <button type="button" class="btn ghost lb-x" id="lbClose">Close</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</dialog>
+
+<script>
+(function () {
+  /* interface filter */
+  var pads = [].slice.call(document.querySelectorAll('.padbtn'));
+  var cases = [].slice.call(document.querySelectorAll('.case'));
+  var chapters = [].slice.call(document.querySelectorAll('.chapter'));
+  var msg = document.getElementById('fMsg');
+  var clear = document.getElementById('fClear');
+  var active = null;
+  function setFilter(tag) {
+    active = tag;
+    var label = '', n = 0;
+    pads.forEach(function (p) {
+      var on = p.getAttribute('data-tag') === tag;
+      p.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) label = p.textContent;
+    });
+    cases.forEach(function (c) {
+      var show = !tag || (' ' + c.getAttribute('data-tags') + ' ').indexOf(' ' + tag + ' ') > -1;
+      c.hidden = !show;
+      if (show) n++;
+    });
+    chapters.forEach(function (ch) {
+      ch.hidden = !ch.querySelector('.case:not([hidden])');
+    });
+    msg.textContent = tag ? (label + ' is used in ' + n + ' of ' + cases.length + ' projects.') : '';
+    clear.hidden = !tag;
+  }
+  pads.forEach(function (p) {
+    p.addEventListener('click', function () {
+      var t = p.getAttribute('data-tag');
+      setFilter(active === t ? null : t);
+    });
+  });
+  clear.addEventListener('click', function () { setFilter(null); });
+
+  /* photo viewer */
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  [].forEach.call(document.querySelectorAll('.shot a'), function (a) {
+    a.addEventListener('click', function (e) {
+      if (!lb || typeof lb.showModal !== 'function') return;
+      e.preventDefault();
+      var img = a.querySelector('img');
+      lbImg.src = a.getAttribute('href');
+      lbImg.alt = img.alt;
+      lbCap.textContent = a.parentNode.querySelector('figcaption').textContent;
+      lb.showModal();
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+
+  /* copy email */
+  var copyBtn = document.getElementById('copyEmail');
+  var emailEl = document.getElementById('emailText');
+  function flash(text) {
+    copyBtn.textContent = text;
+    setTimeout(function () { copyBtn.textContent = 'Copy email'; }, 2000);
+  }
+  copyBtn.addEventListener('click', function () {
+    var text = emailEl.textContent.trim();
+    function select() {
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(emailEl);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        flash('Selected');
+      } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash('Copied'); }, select);
+    } else {
+      select();
+    }
+  });
+})();
+</script>
+</body>
+</html>
